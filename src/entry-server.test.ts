@@ -1,7 +1,7 @@
 /// <reference types="node" />
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { allPaths, render } from './entry-server'
+import { allPaths, render, sitemap } from './entry-server'
 
 describe('prerender', () => {
   it('her sayfa kendi dilinde, başlığı ve canonical/hreflang etiketleriyle çizilir', () => {
@@ -37,6 +37,12 @@ describe('prerender', () => {
 
   it('satır içi stil yok: CSP, prerender edilmiş style niteliğini engeller', () => {
     for (const path of allPaths()) expect(render(path).html, path).not.toContain(' style="')
+  })
+
+  it('site haritası her sayfanın canonical adresini içerir, robots.txt onu gösterir', () => {
+    const locs = [...sitemap().matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+    expect(locs).toEqual(allPaths().map((path) => /rel="canonical" href="([^"]+)"/.exec(render(path).head)![1]))
+    expect(readFileSync('public/robots.txt', 'utf8')).toContain('Sitemap: https://redlighterr.github.io/sitemap.xml')
   })
 
   it('bilinmeyen yol 404 içeriği verir, arama motoruna kapalıdır', () => {

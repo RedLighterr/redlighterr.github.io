@@ -14,6 +14,6 @@
 
 - `src/content/`: hakkımda (CV), projeler, yazılar. Proje `slug` + `detail` alırsa detay sayfası olur; yeni yazı = `posts.ts` kaydı + `posts/{slug}.tsx` + `PostPage` `BODIES`.
 - `src/lib/spectrum.ts`: header'daki canvas ekranı; renkleri `Header.css`'teki `color` / `outline` değerinden okur.
-- `src/lib/routes.ts` `PAGES`: sayfa listesi; detay yolları içerikteki slug'lardan. `npm run build` → `scripts/prerender.mjs` her sayfayı iki dilde HTML dosyası olarak yazar (`/tr/about` → `tr/about.html`), ayrıca `404.html` ve `/` (`public/root-redirect.js` dile göre yönlendirir).
+- `src/lib/routes.ts` `PAGES`: sayfa listesi; detay yolları içerikteki slug'lardan. `npm run build` → `scripts/prerender.mjs` her sayfayı iki dilde HTML dosyası olarak yazar (`/tr/about` → `tr/about.html`), ayrıca `404.html`, `sitemap.xml` ve `/` (`public/root-redirect.js` dile göre yönlendirir).
 - Tarayıcıda `src/main.tsx` hazır HTML'i devralır (hydrate): ilk çizim sunucudakiyle aynı olmalı, `window`/`localStorage` render sırasında okunmaz.
 - Pages özel HTTP başlığı veremez; CSP `prerender.mjs`'te `<meta>` ile. Dış kaynak (script, font, görsel) eklenirse önce orası. Prerender edilen HTML'de `style="…"` de engellenir: stil CSS dosyasında.

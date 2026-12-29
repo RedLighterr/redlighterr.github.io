@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
-const { allPaths, render } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
+const { allPaths, render, sitemap } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
 
 // Pages özel HTTP başlığı gönderemez; CSP `<meta>` ile verilir (frame-ancestors burada desteklenmez).
 const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />`
@@ -40,6 +40,7 @@ async function write(file, html) {
 const paths = allPaths()
 for (const path of paths) await write(path.endsWith('/') ? `${path}index.html` : `${path}.html`, page(path, ` data-path="${path}"`))
 await write('404.html', page('/404', ''))
+await write('sitemap.xml', sitemap())
 
 // `/`: dile göre yönlendirir; JS yoksa İngilizceye gider, bağlantılar her durumda çalışır.
 // Etiketleri İngilizce ana sayfanınki: adres böyle paylaşılınca da kart dolu çıkar.
@@ -63,4 +64,4 @@ await write(
 `,
 )
 await rm(join(root, 'dist-ssr'), { recursive: true, force: true })
-console.log(`prerender: ${paths.length} sayfa + 404 + /`)
+console.log(`prerender: ${paths.length} sayfa + 404 + / + sitemap.xml`)
