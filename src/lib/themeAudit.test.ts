@@ -28,12 +28,11 @@ describe('theme.css dışında hardcode değer yok', () => {
     expect(offenders).toEqual([])
   })
 
-  it('yazı boyutu: px / rem sabit yok (kök 16 px istisnası index.css)', () => {
+  it('yazı boyutu: px / rem sabit yok', () => {
     const offenders: string[] = []
     for (const [file, css] of Object.entries(cssFiles)) {
-      for (const m of stripComments(css).matchAll(/font-size:\s*([0-9.]+(?:px|rem|em))/g)) {
-        if (file === 'index.css' && m[1] === '16px') continue
-        offenders.push(`${file}: font-size ${m[1]}`)
+      for (const m of stripComments(css).matchAll(/\bfont(?:-size)?:[^;]*?([0-9.]+(?:px|rem|em)\b)/g)) {
+        offenders.push(`${file}: font ${m[1]}`)
       }
     }
     expect(offenders).toEqual([])

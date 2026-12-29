@@ -1,0 +1,36 @@
+.project-back {
+  margin-bottom: var(--space-4);
+}
+.project-lead {
+  margin-block: var(--space-8) var(--space-16);
+}
+.project-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-24);
+}
+.project-columns > aside {
+  flex: 1 1 300px;
+  min-width: 0;
+}
+.project-facts {
+  --label-w: 168px;
+  margin-bottom: var(--space-8);
+}
+.project-facts dd {
+  flex-basis: 96px;
+}
+.project-body {
+  flex: 999 1 560px;
+  min-width: 0;
+  max-width: 760px;
+}
+.project-body > p {
+  text-wrap: pretty;
+}
+.project-body > h2 {
+  margin: var(--space-16) 0 var(--space-4);
+}
+.project-apps {
+  --label-w: 230px;
+}

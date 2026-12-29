@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#a6540c"/>
-  <text x="32" y="41" text-anchor="middle" font-family="Segoe UI, system-ui, sans-serif" font-size="24" font-weight="700" fill="#ffffff">MFY</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <style>
+    .bg { fill: #1a2027 }
+    .ink { fill: #e4eef2 }
+    .mark { fill: #f79a3b }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #e4eef2 }
+      .ink { fill: #1a2027 }
+      .mark { fill: #bf5d08 }
+    }
+  </style>
+  <rect class="bg" width="16" height="16" rx="2"/>
+  <path class="ink" d="M7 7h2v1h-2zM7 8h2v1h-2zM7 9h2v1h-2zM7 10h2v1h-2zM7 11h2v1h-2zM3 12h1v1h-1zM7 12h2v1h-2zM10 12h1v1h-1zM14 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h2v1h-2zM10 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM1 14h14v1h-14z"/>
+  <path class="mark" d="M4 1h8v1h-8zM5 2h6v1h-6zM6 3h4v1h-4zM7 4h2v1h-2z"/>
 </svg>

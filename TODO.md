@@ -1,7 +1,6 @@
 # TODO
 
-- [ ] Onaylanan piksel LCD tasarımını giydir (`SkeletonShell` / `SkeletonPage` yerine); tasarım web-portfolio'da yürüyor
-- [ ] İçerik: hakkımda/CV, projeler, blog yazıları — repoda dosya olarak (TR + EN); proje/yazı detay rotaları (`:slug`)
-- [ ] İletişim sayfası: sunucu yok, form yerine bağlantılar
+- [ ] "CV indir" butonu (hakkımda): **telefonsuz** PDF gelince, TR + EN
+- [ ] UV-K1 sayfasına telsizin fotoğrafı (tasarımda yeri var: metnin üstünde, 16:9)
+- [ ] Blog etiket filtresi (tasarımda var): birden fazla yazı olunca; projelerdeki `.chip` kalıbı
 - [ ] OG paylaşım görseli, `sitemap.xml`, `robots.txt`
-- [ ] Yayına hazır olunca `src/lib/head.ts` → `INDEXABLE = true`

@@ -2,49 +2,40 @@
 @import './styles/theme.css';
 
 :root {
-  /* Short aliases for the base typography rules below. */
-  --text: var(--text-secondary);
-  --text-h: var(--text-primary);
-  --bg: var(--bg-canvas);
-  --code-bg: var(--bg-surface-sunken);
-
-  --sans: var(--font-body);
-  --heading: var(--font-heading);
-  --mono: var(--font-mono);
-
-  font: var(--font-size-base) / var(--leading-normal) var(--sans);
-  letter-spacing: var(--tracking-normal);
-  color: var(--text);
-  background: var(--bg);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
   font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+/* Yazı boyu `:root`'a değil buraya: rem tarayıcının varsayılanına (16px) bağlı kalsın. */
+body {
+  margin: 0;
+  font: var(--type-body);
 }
 
 #root {
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
+  min-height: 100svh;
   /* viewport-fit=cover: yatay telefonda çentik/yuvarlak köşe altına taşma. */
   padding-left: var(--safe-left);
   padding-right: var(--safe-right);
 }
 
-/* Dokunmatik: iOS Safari, 16px'ten küçük alana odaklanınca sayfayı büyütür. */
-@media (pointer: coarse) {
-  input,
-  select,
-  textarea {
-    font-size: var(--font-size-base);
-  }
+/* Kısa sayfada footer ekranın altında kalır. */
+main {
+  flex: 1;
 }
 
-body {
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
   margin: 0;
 }
 
@@ -54,51 +45,94 @@ a {
 
 @media (hover: hover) {
   a:hover {
-    color: var(--text-link-hover);
+    color: var(--text-primary);
   }
 }
 
 :focus-visible {
-  outline: var(--border-width-medium) solid var(--color-focus-ring);
-  outline-offset: var(--border-width-medium);
+  outline: var(--border-width) solid var(--color-focus-ring);
+  outline-offset: var(--dot);
 }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: var(--weight-medium);
-  color: var(--text-h);
+/* ---- Yazı ---- */
+
+.h1 {
+  font: var(--type-h1);
+}
+.title {
+  font: var(--type-title);
+}
+.h2 {
+  font: var(--type-h2);
+}
+.label {
+  font: var(--type-label);
+}
+.lead {
+  max-width: var(--lead-max-w);
+  font: var(--type-lead);
+  text-wrap: pretty;
 }
 
-h1 {
-  font-size: var(--font-size-4xl);
-  letter-spacing: var(--tracking-tighter);
-  margin: var(--space-8) 0;
-  @media (max-width: 1024px) {
-    font-size: var(--font-size-2xl);
-    margin: var(--space-5) 0;
+/* ---- Yerleşim ---- */
+
+.page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--page-max-w);
+  margin-inline: auto;
+  padding-inline: var(--space-gutter);
+}
+
+/* İç sayfaların tek bölümü: üstte başlık boşluğu, altta bölüm boşluğu. */
+.page-body {
+  padding-block: var(--space-24) var(--space-section);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-6);
+}
+
+.button {
+  display: inline-block;
+  padding: 0 var(--space-8);
+  border-radius: var(--radius);
+  background: var(--bg-inverse);
+  color: var(--text-inverse);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .button:hover {
+    color: var(--text-inverse);
   }
 }
-h2 {
-  font-size: var(--font-size-lg);
-  line-height: var(--leading-snug);
-  letter-spacing: var(--tracking-tight);
-  margin: 0 0 var(--space-2);
-  @media (max-width: 1024px) {
-    font-size: var(--font-size-md);
+
+@media (max-width: 639px) {
+  .button {
+    line-height: var(--tap-min);
   }
 }
-p {
-  margin: 0;
-}
 
-code {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: var(--radius-sm);
-  color: var(--text-h);
-  font-size: var(--font-size-sm);
-  line-height: var(--leading-relaxed);
-  padding: var(--space-1) var(--space-2);
-  background: var(--code-bg);
+/* ---- Bilgi tablosu: solda piksel etiket, sağda metin; dar yerde alt alta ---- */
+
+.facts {
+  --label-w: 222px;
+  border-top: var(--border-width) solid var(--border-default);
+}
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-8);
+  padding: var(--space-3) 0 var(--space-4);
+  border-bottom: var(--border-width) solid var(--border-default);
+}
+.facts dt {
+  flex: 0 1 var(--label-w);
+}
+.facts dd {
+  flex: 1 1 260px;
+  padding-top: 8px; /* gövde satırını piksel etiketin taban çizgisine indirir */
 }

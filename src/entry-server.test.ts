@@ -6,11 +6,25 @@ describe('prerender', () => {
     for (const path of allPaths()) {
       const page = render(path)
       expect(page.lang, path).toBe(path.slice(1, 3))
-      expect(page.html, path).toMatch(/<h1>[^<]+<\/h1>/)
+      expect(page.html, path).toMatch(/^(?:(?!<h1).)*<h1[^>]*>[^<]+<\/h1>(?:(?!<h1).)*$/s)
       expect(page.head, path).toContain(`<link rel="canonical" href="https://redlighterr.github.io${path}" />`)
       expect(page.head.match(/hreflang=/g), path).toHaveLength(3)
+      expect(page.head, path).not.toContain('noindex')
     }
-    expect(render('/tr/about').html).toContain('<h1>Hakkımda</h1>')
+    expect(render('/tr/about').html).toContain('>Hakkımda</h1>')
+    expect(render('/en/projects/uv-k1').head).toContain('<title>UV-K1 radio firmware · Muhammed Furkan Yüce</title>')
+  })
+
+  it('telefon ve e-posta hiçbir sayfada yok (site herkese açık)', () => {
+    for (const path of allPaths()) {
+      const { head, html } = render(path)
+      expect(head + html, path).not.toMatch(/tel:|mailto:|[\w.]+@[\w-]+\.\w/i)
+      expect(html.replace(/<[^>]*>/g, ' '), path).not.toMatch(/\b5\d{2}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b/)
+    }
+  })
+
+  it('satır içi stil yok: CSP, prerender edilmiş style niteliğini engeller', () => {
+    for (const path of allPaths()) expect(render(path).html, path).not.toContain(' style="')
   })
 
   it('bilinmeyen yol 404 içeriği verir, arama motoruna kapalıdır', () => {

@@ -1,5 +1,5 @@
-import { rememberLocale, useLocale, useT } from '../lib/i18n'
-import { pathFor, type RouteMatch } from '../lib/routes'
+import { rememberLocale, translate, useLocale } from '../lib/i18n'
+import { alternatePath, pathFor, type RouteMatch } from '../lib/routes'
 import { Link } from './Link'
 
 interface LanguageSwitchProps {
@@ -10,12 +10,19 @@ interface LanguageSwitchProps {
 
 /** Aynı sayfanın diğer dildeki sürümüne geçer ve seçimi `lang` cookie'sine yazar (`/` yönlendirmesi okur). */
 export function LanguageSwitch({ match, className }: LanguageSwitchProps) {
-  const t = useT()
   const other = useLocale() === 'tr' ? 'en' : 'tr'
-  const href = pathFor(match?.page ?? 'home', other)
+  const href = match ? alternatePath(match, other) : pathFor('home', other)
+  // Etiket hedef dilde yazılır: dili bilmeyen ziyaretçi kendi dilini tanısın.
   return (
-    <Link href={href} hrefLang={other} lang={other} className={className} aria-label={t('lang.switchLabel')} onClick={() => rememberLocale(other)}>
-      {t('lang.other')}
+    <Link
+      href={href}
+      hrefLang={other}
+      lang={other}
+      className={className}
+      aria-label={translate(other, 'lang.name')}
+      onClick={() => rememberLocale(other)}
+    >
+      {translate(other, 'lang.short')}
     </Link>
   )
 }

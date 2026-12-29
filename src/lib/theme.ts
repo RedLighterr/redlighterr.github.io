@@ -10,7 +10,7 @@ const DARK_QUERY = '(prefers-color-scheme: dark)'
 const listeners = new Set<() => void>()
 
 /** Geçerli tema: elle seçilmişse `<html data-theme>`, yoksa işletim sistemi tercihi. */
-function currentTheme(): Theme {
+export function currentTheme(): Theme {
   const chosen = document.documentElement.dataset.theme
   if (chosen === 'light' || chosen === 'dark') return chosen
   return window.matchMedia(DARK_QUERY).matches ? 'dark' : 'light'
