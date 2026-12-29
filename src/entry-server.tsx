@@ -7,7 +7,6 @@ import { DEFAULT_LOCALE } from './lib/i18n'
 import { localeFromPath, matchRoute } from './lib/routes'
 
 // Derlemede scripts/prerender.mjs kullanır; tarayıcıya gitmez.
-export { SITE_URL } from './lib/head'
 export { allPaths } from './lib/routes'
 
 export function render(path: string) {

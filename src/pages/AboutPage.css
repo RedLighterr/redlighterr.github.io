@@ -4,6 +4,9 @@
   gap: var(--space-6);
   margin-top: var(--space-12);
 }
+.about-cv {
+  margin-top: var(--space-12);
+}
 .about section {
   margin-top: var(--space-section);
 }

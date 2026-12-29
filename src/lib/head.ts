@@ -46,6 +46,12 @@ export function headTags(match: RouteMatch | null, lang: Locale): string {
       `<meta property="og:description" content="${description}" />`,
       `<meta property="og:url" content="${urlIn(lang)}" />`,
       `<meta property="og:locale" content="${lang === 'tr' ? 'tr_TR' : 'en_US'}" />`,
+      // public/og-tr.png, og-en.png: üstünde ad ve `home.role` yazar; onlar değişirse görsel de yenilenir.
+      `<meta property="og:image" content="${SITE_URL}/og-${lang}.png" />`,
+      `<meta property="og:image:width" content="1200" />`,
+      `<meta property="og:image:height" content="630" />`,
+      `<meta property="og:image:alt" content="${escapeHtml(`${translate(lang, 'site.name')}, ${translate(lang, 'home.role')}`)}" />`,
+      `<meta name="twitter:card" content="summary_large_image" />`,
     )
   }
   return tags.join('\n    ')

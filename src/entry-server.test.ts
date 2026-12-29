@@ -1,3 +1,5 @@
+/// <reference types="node" />
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { allPaths, render } from './entry-server'
 
@@ -13,6 +15,16 @@ describe('prerender', () => {
     }
     expect(render('/tr/about').html).toContain('>Hakkımda</h1>')
     expect(render('/en/projects/uv-k1').head).toContain('<title>UV-K1 radio firmware · Muhammed Furkan Yüce</title>')
+  })
+
+  it('her sayfanın paylaşım görseli kendi dilinde ve etiketteki boyutta', () => {
+    for (const path of allPaths()) {
+      const { head, lang } = render(path)
+      expect(head, path).toContain(`<meta property="og:image" content="https://redlighterr.github.io/og-${lang}.png" />`)
+      const png = readFileSync(`public/og-${lang}.png`)
+      expect(head, path).toContain(`<meta property="og:image:width" content="${png.readUInt32BE(16)}" />`)
+      expect(head, path).toContain(`<meta property="og:image:height" content="${png.readUInt32BE(20)}" />`)
+    }
   })
 
   it('telefon ve e-posta hiçbir sayfada yok (site herkese açık)', () => {

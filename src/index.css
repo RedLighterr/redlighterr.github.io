@@ -18,7 +18,11 @@ body {
 #root {
   display: flex;
   flex-direction: column;
+  /* Bütün site tek sütun: geniş ekranda menü, spektrum ve footer da kenarlara yayılmaz. */
+  box-sizing: border-box;
+  max-width: var(--page-max-w);
   min-height: 100svh;
+  margin-inline: auto;
   /* viewport-fit=cover: yatay telefonda çentik/yuvarlak köşe altına taşma. */
   padding-left: var(--safe-left);
   padding-right: var(--safe-right);
@@ -77,10 +81,6 @@ a {
 /* ---- Yerleşim ---- */
 
 .page {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: var(--page-max-w);
-  margin-inline: auto;
   padding-inline: var(--space-gutter);
 }
 

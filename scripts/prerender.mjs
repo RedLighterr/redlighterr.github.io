@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = join(root, 'dist')
-const { SITE_URL, allPaths, render } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
+const { allPaths, render } = await import(pathToFileURL(join(root, 'dist-ssr/entry-server.js')).href)
 
 // Pages özel HTTP başlığı gönderemez; CSP `<meta>` ile verilir (frame-ancestors burada desteklenmez).
 const csp = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />`
@@ -42,6 +42,7 @@ for (const path of paths) await write(path.endsWith('/') ? `${path}index.html` :
 await write('404.html', page('/404', ''))
 
 // `/`: dile göre yönlendirir; JS yoksa İngilizceye gider, bağlantılar her durumda çalışır.
+// Etiketleri İngilizce ana sayfanınki: adres böyle paylaşılınca da kart dolu çıkar.
 await write(
   'index.html',
   `<!doctype html>
@@ -51,8 +52,7 @@ await write(
     ${csp}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammed Furkan Yüce</title>
-    <link rel="canonical" href="${SITE_URL}/en/" />
+    ${render('/en/').head}
     <script src="/root-redirect.js"></script>
     <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
   </head>

@@ -1,12 +1,14 @@
 import type { ReactNode } from 'react'
 import { TechTable } from '../components/TechTable'
 import { ABOUT, type Entry } from '../content/about'
+import { CV_URL } from '../content/links'
 import { useLocale, useT } from '../lib/i18n'
 import './AboutPage.css'
 
 export function AboutPage() {
   const t = useT()
-  const { intro, job, education, events } = ABOUT[useLocale()]
+  const locale = useLocale()
+  const { intro, job, education, events } = ABOUT[locale]
 
   return (
     <div className="page page-body about">
@@ -18,6 +20,11 @@ export function AboutPage() {
           </p>
         ))}
       </div>
+      <p className="about-cv">
+        <a href={CV_URL[locale]} download className="label button">
+          {t('about.cv')}
+        </a>
+      </p>
 
       <section>
         <h2 className="h2">{t('about.experience')}</h2>
